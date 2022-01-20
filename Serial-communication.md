@@ -1,6 +1,44 @@
+Communication between device and computer is over UART protocol (using a *ch341* IC UART 
+to USB adapter). Baudrate is set at 115200 bauds and all the data is sent by plain text
+with the *gb2312* chinese charset encoding. Other charset won't work. (for example: if 
+you use the arduino serial monitor you won't send commands to device).
+
 ```
  ________                   __________
 |        |    UART-USB     |          |
 | Device |<--------------->| Computer |
 |________|  115200 bauds   |__________|
+```
+
+## Commands
+List of commands that computer can send to device:
+
+| Instruction | Description                       |
+|:-----------:|:---------------------------------:|
+|      Q      | Connect to device                 |
+|      W      | Disconnect from device            |
+|  V[0-9]{4}  | Set output voltage to ##.## V     |
+|  I[0-9]{4}  | Set output current to #.### A     |
+|      X      | Enable time protection            |
+|      Y      | Disable time protection           |
+|  H[0-9]{2}  | Set ## hours of time protection   |
+|  M[0-9]{2}  | Set ## minutes of time protection |
+|  S[0-9]{2}  | Set ## seconds of time protection |
+|  B[0-9]{4}  | Set voltage protection at ##.## V |
+|  D[0-9]{4}  | Set current protection at #.### A |
+|  E[0-9]{4}  | Set power protection at ###.# W   |
+|      O      | Load M1 preset config values      |
+|      P      | Load M2 preset config values      |
+|      Z      | Reset status flag                 |
+|      N      | Turn output supply ON             |
+|      F      | Turn output supply OFF            |
+|      U      | Update firmware (not implemented) |
+
+All of these instructions are preceded by `\r\n`. Here are some examples:
+```java
+serial.writeString("Q\r\n")     // connect to device
+serial.writeString("V0330\r\n") // Set output voltage to 3.3v
+serial.writeString("H11\r\n")   // Set time protection to 11:##:##
+serial.writeString("M26\r\n")   // Set time protection to ##:26:##
+serial.writeString("N\r\n")     // Turn output on
 ```
