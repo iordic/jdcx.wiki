@@ -2,7 +2,7 @@
 The device includes an USB to UART module (a ch341 IC) and all the info between device 
 and computer is encoded as plain text.
 
-If you are using GNU/Linux you can look attached file to device with dmesg:
+If you are using GNU/Linux you can look attached file to device with `dmesg`:
 
 [[images/dmesg_status.png|Manufacturer product info]]
 
@@ -32,10 +32,10 @@ Examples of status:
 0000A0000A0000A0A023A0A0A1200A0050A10000A0A00A00A00A0A
 ```
 
-## Is it working?
+# Is it working?
 It's only tested over DC580 device.
 
 [[images/product_info.jpg|Manufacturer product info]]
 
-## Vendor's provided software
+# Vendor's provided software
 FNIRSI provides a Windows software in the following link: [Mediafire link](https://www.mediafire.com/file/81wp3r44mxh8yqx/FNIRSI_DC580_PC_Software.zip). This software is developed with .NET framework.
