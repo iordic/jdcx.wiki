@@ -9,6 +9,29 @@ If you are using GNU/Linux you can look attached file to device with dmesg:
 Otherwise, if you are using Windows, you'll have to install ch341 drivers and look for
 assigned COM port.
 
+The info transmitted and received over serial has common syntax. There are two types of
+data:
+
+1) **Commands**: instructions that computer sends to device for setting values.
+                 Syntax: `[A-Z][0-9]*\r?\n`.
+
+2) **Status**: a line containing current values of device. Syntax: `([0-9]+A)+` (A separated values).
+
+Examples of commands:
+```
+M20\r\n
+V0500\r\n
+Q\r\n
+
+```
+
+Examples of status:
+```
+0000A0000A0000A0A023A0A0A0500A5000A1200A0050A10000A0A00A00A00A0A
+0000A0000A0000A0A023A0A0A
+0000A0000A0000A0A023A0A0A1200A0050A10000A0A00A00A00A0A
+```
+
 ## Is it working?
 It's only tested over DC580 device.
 
