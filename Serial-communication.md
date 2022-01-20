@@ -14,7 +14,7 @@ you use the arduino serial monitor you won't send commands to device).
 List of commands that computer can send to device:
 
 | Instruction | Description                       |
-|:-----------:|:---------------------------------:|
+|:-----------:|-----------------------------------|
 |      Q      | Connect to device                 |
 |      W      | Disconnect from device            |
 |  V[0-9]{4}  | Set output voltage to ##.## V     |
