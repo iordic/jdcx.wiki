@@ -34,6 +34,12 @@ List of commands that computer can send to device:
 |      F      | Turn output supply OFF            |
 |      U      | Update firmware (not implemented) |
 
+Some aclarations:
+* Protections are maximum values admited at output, when exceeded device turns off output.
+  When some protection is activated the status flag change. More info at status flags.
+* M1 & M2 presets are useful for DC580, I suppose this is for loading presaved values.
+* Reset status flag is for clear status when a protection is activated.
+  
 All of these instructions are preceded by `\r\n`. Here are some examples:
 ```java
 serial.writeString("Q\r\n")     // connect to device
@@ -42,3 +48,18 @@ serial.writeString("H11\r\n")   // Set time protection to 11:##:##
 serial.writeString("M26\r\n")   // Set time protection to ##:26:##
 serial.writeString("N\r\n")     // Turn output on
 ```
+
+## Status snaps
+TODO...
+
+
+## Status flags
+
+| Flag code | Description                |
+|:---------:|----------------------------|
+|    OK     | Normal status              |
+|    OVP    | Overvoltage protection     |
+|    OCP    | Overcurrent protection     |
+|    OPP    | Overpower protection       |
+|    OTP    | Overtemperature protection |
+|    OHP    | Overtime protection        |
