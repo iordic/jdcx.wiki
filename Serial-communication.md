@@ -51,9 +51,48 @@ serial.writeString("N\r\n")     // Turn output on
 
 ## Status snapshots
 Device sends information of status to de computer in a some sort of "snapshot" that 
-contains all values concatenated and each one sepparated by an 'A' character. There are 
+contains all values concatenated and each one has an 'A' trailing character. There are 
 four  different types of status snap distinguished by number of fields: 7, 9, 15 or 17
-(I saw another version with different number of fields :sweat:).
+(I saw another version with different number of fields :sweat:). All fields has numeric
+values only (no alphabet characters neither dots or commas) and software has to parse it
+to floating values. Number of digits is fixed, padding 0s at right or left if necessary.
+
+Representation diagram of all types:
+[[images/status_snapshot_fields.png|Status fields diagram]]
+
+Fields details:
+
+| Field                   | Value format | Description                                                   |
+|-------------------------|:------------:|---------------------------------------------------------------|
+| Voltage output value    |   [0-9]{4}   | Output voltage value is ##.## volts                           |
+| Current output value    |   [0-9]{4}   | Output current value is #.### amperes                         |
+| Power output value      |   [0-9]{4}   | Output power value is ###.# watts                             |
+| Temperature units       |    0 or 1    | 0 for celsius unit and 1 for farenheit                        |
+| Current temperature     |   [0-9]{3}   | Representation of ### (celsius or farenheit defined at units) |
+| CC or CV                |    0 or 1    | 0 for CV (Constant Voltage) and 1 for CC (Constant Current)   |
+| Flag Status             |    [0-5]     | 0:OK, 1:OVP, 2:OCP, 3:OPP, 4:OTP & 5:OHP (see flags for info) |
+| Voltage output set      |   [0-9]{4}   | Setted voltage output to ##.## volts                          |
+| Current output set      |   [0-9]{4}   | Setted current output to #.### amperes                        |
+| Voltage protection set  |   [0-9]{4}   | Setted voltage protection to ##.## volts                      |
+| Current protection set  |   [0-9]{4}   | Setted current protection to #.### amperes                    |
+| Power protection set    |   [0-9]{4}   | Setted power protection to ###.# watts                        |
+| Enabled time protection |   0 or 1     | 0 for disabled and 1 for enabled                              |
+| Hours of time protect.  |   [0-9]{2}   | Setted hours of protection to ##                              |
+| Minutes of time protec. |   [0-9]{2}   | Setted minutes of protection to ##                            |
+| Seconds of time protec. |   [0-9]{2}   | Setted seconds of protection to ##                            |
+| ON/OFF at output        |    0 or 1    | 0: output supply is off, 1: output supply is on               |
+
+Example of each type:
+1) 0000A0000A0000A0A023A0A0A
+2) 0000A0000A0000A0A023A0A0A0330A5000A
+3) 0000A0000A0000A0A023A0A0A1200A0050A10000A0A00A00A00A0A
+4) 0000A0000A0000A0A023A0A0A0499A5000A1200A0050A10000A0A00A00A00A0A
+
+When is received each type?:
+* **Type 1** (shortest): periodically (in a time lesser than one second). Serial event is necessary to handle it.
+* **Type 2**: voltage output or current output has changed.
+* **Type 3**: some of the protections has changed.
+* **Type 4** (all fields): only received once when PC connects to device.
 
 ## Device identification
 When computer sends to device the connection command, the device identifies itself by
