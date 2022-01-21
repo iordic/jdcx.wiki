@@ -52,7 +52,8 @@ serial.writeString("N\r\n")     // Turn output on
 ## Status snapshots
 Device sends information of status to de computer in a some sort of "snapshot" that 
 contains all values concatenated and each one sepparated by an 'A' character. There are 
-four  different types of status snap distinguished by number of fields: 7, 9, 15 or 17.
+four  different types of status snap distinguished by number of fields: 7, 9, 15 or 17
+(I saw another version with different number of fields :sweat:).
 
 ## Device identification
 When computer sends to device the connection command, the device identifies itself by
@@ -73,3 +74,7 @@ sending a pair of characters (followed by '\r\n' too):
 |    OPP    | Overpower protection       |
 |    OTP    | Overtemperature protection |
 |    OHP    | Overtime protection        |
+
+## General sequence diagram of communication
+
+[[images/main_sequence.png|General sequence diagram]]
