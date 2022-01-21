@@ -40,7 +40,7 @@ Some aclarations:
 * M1 & M2 presets are useful for DC580, I suppose this is for loading presaved values.
 * Reset status flag is for clear status when a protection is activated.
   
-All of these instructions are preceded by `\r\n`. Here are some examples:
+All of these instructions are followed by `\r\n`. Here are some examples:
 ```java
 serial.writeString("Q\r\n")     // connect to device
 serial.writeString("V0330\r\n") // Set output voltage to 3.3v
@@ -49,9 +49,19 @@ serial.writeString("M26\r\n")   // Set time protection to ##:26:##
 serial.writeString("N\r\n")     // Turn output on
 ```
 
-## Status snaps
-TODO...
+## Status snapshots
+Device sends information of status to de computer in a some sort of "snapshot" that 
+contains all values concatenated and each one sepparated by an 'A' character. There are 
+four  different types of status snap distinguished by number of fields: 7, 9, 15 or 17.
 
+## Device identification
+When computer sends to device the connection command, the device identifies itself by
+sending a pair of characters (followed by '\r\n' too):
+
+| Code | Device   |
+|:----:|----------|
+|  KB  | DC-6006L |
+|  MB  | DC-580   |
 
 ## Status flags
 
